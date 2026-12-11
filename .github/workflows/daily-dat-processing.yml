@@ -96,8 +96,8 @@ jobs:
     - name: Delete old releases
       if: steps.compare.outputs.changed == 'true' || inputs.force_release
       run: |
-        gh release list --limit 100 --exclude-drafts --json tagName,createdAt \
-          --jq "map(select(.tagName | startswith(\"daily-\"))) | sort_by(.createdAt) | reverse | .[${KEEP_RELEASES}:] | .[].tagName" |
+        gh release list --limit 100 --exclude-drafts --json tagName,publishedAt \
+          --jq "map(select(.tagName | startswith(\"daily-\"))) | sort_by(.publishedAt) | reverse | .[${KEEP_RELEASES}:] | .[].tagName" |
         while read -r tag; do
           gh release delete "$tag" --yes --cleanup-tag
         done
